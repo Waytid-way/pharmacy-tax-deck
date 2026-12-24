@@ -2441,108 +2441,6 @@
       padding-top: 2px;
     }
 
-    /* === SLIDE 17A: SME THRESHOLD METER & COST LADDER === */
-    .sme-stack {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(12px, 1.8vh, 16px);
-    }
-
-    .sme-card {
-      background: var(--bg-canvas);
-      border-radius: 16px;
-      padding: 14px 18px;
-      border: 1.5px solid rgba(28, 36, 52, 0.12);
-      box-shadow: 0 8px 20px rgba(28, 36, 52, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sme-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .sme-card-lbl {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .sme-cut-badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--semantic-save);
-      color: #FFFFFF;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .threshold-bar {
-      position: relative;
-      display: grid;
-      grid-template-columns: 0.92fr 4px 1.08fr;
-      align-items: stretch;
-      border-radius: 10px;
-      overflow: hidden;
-      min-height: 38px;
-    }
-
-    .threshold-zone {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .threshold-zone--person {
-      background: var(--surface-soft);
-      color: var(--ink-primary);
-    }
-
-    .threshold-zone--sme {
-      background: rgba(44, 107, 59, 0.15);
-      color: var(--semantic-save);
-      font-weight: 700;
-    }
-
-    .threshold-marker {
-      background: var(--ink-primary);
-      width: 4px;
-    }
-
-    .ladder-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .ladder-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .ladder-meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
-    }
-
-    .ladder-meta span {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
     .ladder-track {
       height: 16px;
       border-radius: 999px;
@@ -2558,33 +2456,6 @@
 
     .ladder-fill--risk { background: var(--semantic-risk); }
     .ladder-fill--save { background: var(--semantic-save); }
-
-    .sme-anchor {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      background: var(--accent-primary);
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: clamp(0.92rem, 1.15vw, 1.04rem);
-      font-weight: 500;
-    }
-
-    .sme-anchor-yes {
-      color: #FFFFFF;
-    }
-
-    .sme-anchor-no {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #FBF7EE;
-      font-size: 0.86rem;
-    }
 
     /* === AMBIENT PIXEL WINTER OVERLAY (WARM TECHO 1B) === */
     #ambientSnow {
@@ -4547,6 +4418,49 @@
     .slide[data-slide="8"] .note-caption { font-size: 17px; line-height: 1.5; }
     .s09-note span { white-space: nowrap; }
 
+    /* === SLIDE 16: ร้านเดิม ถ้าจดบริษัท === */
+    .s16-stack { display: grid; gap: clamp(14px, 2.2vh, 20px); }
+    .s16-card { display: grid; gap: clamp(12px, 1.9vh, 18px); padding: 20px 24px; border-radius: 16px; background: #FFFDF8; border: 1px solid rgba(28, 36, 52, 0.12); }
+    .s16-cap { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink-muted); }
+    .s16-row { display: grid; gap: 6px; }
+    .s16-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .s16-name { font-size: 20px; font-weight: 600; line-height: 1.35; }
+    .s16-name small { display: inline-block; margin-left: 8px; font-size: 17px; font-weight: 400; color: var(--ink-muted); }
+    .s16-val { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .s16-track { height: 18px; border-radius: 9px; background: #EAE6DA; overflow: hidden; }
+    .s16-fill { height: 100%; border-radius: 9px; transform-origin: left center; }
+    .s16-fill--cobalt { background: var(--accent-primary); }
+    .s16-fill--risk { background: var(--semantic-risk); }
+    .s16-fill--save { background: var(--semantic-save); }
+    .s16-end { padding: 16px 22px; border-radius: 14px; background: var(--accent-primary); color: #FFFFFF; font-size: 20px; font-weight: 600; line-height: 1.45; }
+    .s16-end span { display: inline-block; }
+    .s16-val--cobalt { color: var(--accent-primary); }
+    .s16-who { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink-muted); }
+    .s16-cost { margin: 0; padding-top: 12px; border-top: 1px solid rgba(28, 36, 52, 0.14); font-size: 18px; font-weight: 600; line-height: 1.45; }
+    .s16-foot { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink-muted); }
+    .slide[data-slide="7"] .s08-next { font-weight: 600; color: var(--ink-primary); }
+    @media (max-width: 1200px) {
+      .s16-stack { gap: 12px; }
+      .s16-card { gap: 11px; padding: 14px 18px; }
+      .s16-cap, .s16-name small { font-size: 15px; }
+      .s16-name { font-size: 18px; }
+      .s16-name small { margin-left: 4px; }
+      .s16-val { font-size: 25px; }
+      .s16-track { height: 14px; }
+      .s16-end { padding: 12px 18px; font-size: 18px; }
+      .s16-foot { font-size: 14px; }
+      .s16-who { font-size: 15px; }
+      .s16-cost { font-size: 16px; }
+    }
+    @media (min-width: 1201px) and (max-height: 760px) {
+      .s16-stack { gap: 11px; }
+      .s16-card { gap: 9px; padding: 14px 22px; }
+      .s16-cost { padding-top: 9px; }
+      .s16-track { height: 14px; }
+      .s16-val { font-size: 27px; }
+      .s16-end { padding: 11px 20px; }
+    }
+
     @media print {
       @page { size: landscape; margin: 0; }
       html, body, .deck { height: auto; overflow: visible !important; }
@@ -4604,7 +4518,7 @@
               <div class="techo-copy-col">
                 <div class="techo-eyebrow">สมุดบันทึกภาษีฉบับเจ้าของร้านยา</div>
                 <h1 class="techo-h1">การบริหาร<br><span>ภาษีร้านยา</span></h1>
-                <p class="techo-lead">เข้าใจระบบ Big Data สรรพากร ภาษี 4 ประเภท วิธีหักค่าใช้จ่ายตามจริง และจุดตัดจดบริษัท SME ให้ร้านยาเติบโตอย่างมั่นคง</p>
+                <p class="techo-lead">เข้าใจระบบ Big Data สรรพากร ภาษี 4 ประเภท วิธีหักค่าใช้จ่ายตามจริง และเมื่อไรควรจดบริษัท ให้ร้านยาเติบโตอย่างมั่นคง</p>
                 <div class="techo-rule" aria-hidden="true"></div>
                 <div class="techo-meta">
                   <span class="techo-pill">โดย ภญ. สมฤดี แก้วประจันทร์</span>
@@ -4622,7 +4536,7 @@
             <button type="button" class="t-tab" data-cover-jump="3"><span>02</span>เงินได้</button>
             <button type="button" class="t-tab" data-cover-jump="9"><span>03</span>VAT &amp; WHT</button>
             <button type="button" class="t-tab" data-cover-jump="12"><span>04</span>3 กลุ่มเสี่ยง</button>
-            <button type="button" class="t-tab" data-cover-jump="15"><span>05</span>จุดตัด SME</button>
+            <button type="button" class="t-tab" data-cover-jump="15"><span>05</span>จดบริษัท</button>
             <button type="button" class="t-tab" data-cover-jump="17"><span>06</span>Mindset</button>
           </nav>
         </div>
@@ -5149,7 +5063,7 @@
           <text class="s08-d s08-s" x="965" y="674" text-anchor="middle" font-size="23">นิติบุคคล SME</text></g>
           <g transform="translate(720 520)"><path d="M-112-46H92l22 22V46H-112Z" fill="#FFFDF8" stroke="#1C2434" stroke-opacity="0.2"/><circle cx="96" cy="-22" r="5" fill="#F2EBD9" stroke="#1C2434" stroke-opacity="0.35"/><text x="0" y="-14" text-anchor="middle" font-size="17">กำไรสุทธิทั้งปี</text><text class="s08-d" id="s08Profit" x="0" y="24" text-anchor="middle" font-size="31">6,000,000</text></g>
         </svg>
-        <p class="s08-note" data-anim="reveal"><span>ระดับน้ำ = อัตราที่คิดกับกำไรส่วนบนสุด ไม่ใช่กำไรทั้งก้อน</span><span>SME = ทุนที่ชำระแล้วไม่เกิน 5 ล้านบาท และรายได้ไม่เกิน 30 ล้านบาท/ปี</span></p>
+        <p class="s08-note" data-anim="reveal"><span>ระดับน้ำ = อัตราที่คิดกับกำไรส่วนบนสุด ไม่ใช่กำไรทั้งก้อน</span><span>SME = ทุนที่ชำระแล้วไม่เกิน 5 ล้านบาท และรายได้ไม่เกิน 30 ล้านบาท/ปี</span><span class="s08-next">อัตราบริษัทต่ำกว่า ไม่ได้แปลว่าจ่ายน้อยกว่าเสมอ ดูต่อบทที่ 5</span></p>
       </div>
       <img class="s08-rx" data-anim="reveal" src="data:image/webp;base64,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" alt="เภสัชกรประจำร้านยา" decoding="async" />
     </section><section class="slide slide--cream" data-slide="8" data-duration-ms="7500" data-title="บทที่ 2: ตัวอย่างคำนวณภาษีเภสัชกร">
@@ -5765,59 +5679,35 @@
 
         <div class="sign-tip" data-anim="reveal">หลักคุมสต็อกให้รอด: ซื้อยาต้องมีบิลรับเข้าครบ และขายยาต้องเปิดบิลออกให้ตรงกับของจริงบนชั้นเสมอ</div>
       </div>
-    </section><section class="slide slide--oat" data-slide="15" data-duration-ms="7500" data-title="บทที่ 5: จุดตัดจดบริษัท SME">
+    </section><section class="slide slide--oat" data-slide="15" data-duration-ms="10000" data-title="บทที่ 5: เมื่อไรควรจดบริษัท">
       <div class="slide-bg" aria-hidden="true"><div class="bg-photo-wash bg-photo-wash--corner"></div><span class="bg-ghost-mark bg-ghost-mark--word">SME</span><svg class="bg-hanko-seal bg-hanko-seal--light" viewBox="0 0 200 200"><use href="#apothecarySeal"/></svg></div>
       <div class="slide-inner grid-wide-illus">
-        <div class="sme-stack">
+        <div class="s16-stack">
           <div>
-            <div class="kicker" data-anim="reveal"><span class="kicker-dot"></span><span>บทที่ 5 • โครงสร้างธุรกิจร้านยา</span></div>
-            <h2 class="h-display h-display--sm" data-anim="reveal">จุดตัดจดบริษัท SME อยู่ที่กำไรสุทธิ <span class="hl-matcha"><span class="hero-figure" data-count-to="1500000">1,500,000</span> บาท/ปี</span></h2>
+            <div class="kicker" data-anim="reveal"><span class="kicker-dot"></span><span>บทที่ 5 • จดบริษัทดีไหม</span></div>
+            <h2 class="h-display h-display--sm" data-anim="reveal"><span class="nowrap">กำไร 6 แสน จดบริษัทแล้วรับเงินเดือน</span><br /><span class="nowrap">ภาษีลดอีกแค่ <span class="hl-matcha"><span class="hero-figure" data-count-to="12000">12,000</span> บาท</span></span></h2>
           </div>
 
-          <div class="sme-card" data-anim="reveal">
-            <div class="sme-card-head">
-              <span class="sme-card-lbl">มาตรวัดจุดตัดกำไรสุทธิต่อปี</span>
-              <span class="sme-cut-badge" data-anim="pin">จุดตัด 1.5 ล้านบาทขึ้นไป</span>
+          <div class="s16-card" data-anim="reveal">
+            <p class="s16-cap">ร้านเดิมจากเสี่ยงที่ 1: ขาย 3 ล้าน กำไร 6 แสน (ก่อนหักลดหย่อน) <span class="nowrap">เทียบภาษีเงินได้ทั้งปี (บาท)</span></p>
+            <div class="s16-row">
+              <div class="s16-top"><span class="s16-name">ร้านในชื่อเรา <small>บุคคลธรรมดา • หักเหมา 60%</small></span><span class="s16-val text-risk">150,000</span></div>
+              <div class="s16-track"><div class="s16-fill s16-fill--risk" style="width:100%" data-anim="bar"></div></div>
             </div>
-            <div class="threshold-bar">
-              <div class="threshold-zone threshold-zone--person">
-                <span>&lt; 1.5 ล้าน: บุคคลธรรมดายังคล่องตัว</span>
-              </div>
-              <div class="threshold-marker" data-anim="pin" aria-hidden="true"></div>
-              <div class="threshold-zone threshold-zone--sme">
-                <span>&ge; 1.5 ล้าน: จดนิติบุคคล SME คุ้มกว่า</span>
-              </div>
+            <div class="s16-row">
+              <div class="s16-top"><span class="s16-name">ร้านในชื่อเรา <small>บุคคลธรรมดา • เก็บบิล หักตามจริง</small></span><span class="s16-val s16-val--cobalt">33,500</span></div>
+              <div class="s16-track"><div class="s16-fill s16-fill--cobalt" style="width:22.3%" data-anim="bar"></div></div>
             </div>
+            <div class="s16-row">
+              <div class="s16-top"><span class="s16-name">จดบริษัท <small>นิติบุคคล • จ่ายกำไรเป็นเงินเดือนเราทั้งหมด</small></span><span class="s16-val text-save">21,500</span></div>
+              <div class="s16-track"><div class="s16-fill s16-fill--save" style="width:14.3%" data-anim="bar"></div></div>
+              <p class="s16-who">เราจ่ายเอง จากเงินเดือน 50,000/เดือน <span class="nowrap">ส่วนบริษัทไม่มีกำไรให้เสียภาษี</span></p>
+            </div>
+            <p class="s16-cost">แต่ค่าทำบัญชีและสอบบัญชีเริ่มราว 30,000 บาท/ปี <span class="nowrap">มากกว่าภาษีที่ลดได้</span></p>
           </div>
 
-          <div class="sme-card" data-anim="reveal">
-            <div class="sme-card-lbl">เทียบเพดานอัตราภาษี (Visual Cost Ladder)</div>
-            <div class="ladder-list">
-              <div class="ladder-row">
-                <div class="ladder-meta">
-                  <strong>บุคคลธรรมดา</strong>
-                  <span class="text-risk">อัตราก้าวหน้า สูงสุด 35%</span>
-                </div>
-                <div class="ladder-track">
-                  <div class="ladder-fill ladder-fill--risk" style="width:100%" data-anim="bar"></div>
-                </div>
-              </div>
-              <div class="ladder-row">
-                <div class="ladder-meta">
-                  <strong>นิติบุคคล SME</strong>
-                  <span class="text-save">0% / 15% / 20% (ประหยัดกว่า)</span>
-                </div>
-                <div class="ladder-track">
-                  <div class="ladder-fill ladder-fill--save" style="width:57%" data-anim="bar"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="sme-anchor" data-anim="hanko">
-            <span class="sme-anchor-yes">&#10003; ดูที่ "กำไรสุทธิ" เป็นตัวตัดสิน</span>
-            <span class="sme-anchor-no">&#10005; ไม่ใช่ "ยอดขายรวม"</span>
-          </div>
+          <div class="s16-end" data-anim="hanko"><span>เก็บบิลให้ครบก่อน</span> <span>กำไรเกินราว 1 ล้าน/ปี ค่อยให้นักบัญชีคำนวณเรื่องจดบริษัท</span></div>
+          <p class="s16-foot" data-anim="reveal">คิดจากเจ้าของโสด ลดหย่อน 60,000 ไม่มีรายได้อื่น • ยังไม่รวมประกันสังคม <span class="nowrap">• ค่าบัญชีเป็นราคาเอกชน</span></p>
         </div>
         <div class="visual-col">
           <div class="sticker-stage" data-anim="sticker">
@@ -6003,6 +5893,13 @@
                 <td class="s20-new"><strong>เหลือ 1% ถึง 31 ธ.ค. 2570</strong><span>เฉพาะรายการ 5%, 3%, 2% ที่เข้าเงื่อนไข</span></td>
                 <td class="s20-ref"><a href="https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf" target="_blank" rel="noopener noreferrer" aria-label="แหล่งอ้างอิง 13">13</a></td>
               </tr>
+              <tr>
+                <td class="s20-slide">S16</td>
+                <td class="s20-topic">เมื่อไรควรจดบริษัท</td>
+                <td class="s20-old"><del>≥ 1.5 ล้าน: จดนิติบุคคล SME คุ้มกว่า</del></td>
+                <td class="s20-new"><strong>กำไรเกินราว 1 ล้าน/ปี ค่อยให้นักบัญชีคำนวณเรื่องจดบริษัท</strong><span>ไม่มีเลขเดียว</span></td>
+                <td class="s20-ref"><a href="https://www.rd.go.th/fileadmin/user_upload/SMEs/infographic/SME_lv3_2.pdf" target="_blank" rel="noopener noreferrer" aria-label="แหล่งอ้างอิง 14">14</a> <a href="https://www.dbd.go.th/data-storage/attachment/cf553ff61a275899be24bbc4.pdf" target="_blank" rel="noopener noreferrer" aria-label="แหล่งอ้างอิง 15">15</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -6022,8 +5919,9 @@
             <li><a href="https://www.rd.go.th/3479.html" target="_blank" rel="noopener noreferrer">คำสั่งกรมสรรพากร ท.ป.4/2528</a> </li>
             <li><a href="https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mr402.pdf" target="_blank" rel="noopener noreferrer">กฎกระทรวง ฉบับที่ 402 (พ.ศ. 2569)</a> </li>
             <li><a href="https://www.rd.go.th/fileadmin/user_upload/SMEs/infographic/SME_lv3_2.pdf" target="_blank" rel="noopener noreferrer">คู่มือภาษีนิติบุคคล SME (กรมสรรพากร)</a> </li>
+            <li><a href="https://www.dbd.go.th/data-storage/attachment/cf553ff61a275899be24bbc4.pdf" target="_blank" rel="noopener noreferrer">พ.ร.บ.การบัญชี พ.ศ. 2543</a> </li>
           </ol>
-          <p class="s20-note">ข้อ 11 เป็นราชกิจจานุเบกษา ข้ออื่นเป็นเอกสารบน rd.go.th • ณ วันที่ตรวจ ยังไม่พบประกาศต่ออายุ +8 วัน</p>
+          <p class="s20-note">ข้อ 11 เป็นราชกิจจานุเบกษา ข้อ 15 เป็นเอกสารบน dbd.go.th ข้ออื่นเป็นเอกสารบน rd.go.th • ณ วันที่ตรวจ ยังไม่พบประกาศต่ออายุ +8 วัน</p>
         </footer>
       </div>
     </section>
