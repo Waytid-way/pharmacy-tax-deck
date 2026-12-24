@@ -1277,38 +1277,16 @@
       padding-top: 6px;
     }
 
-    .slide[data-slide="4"] .s05-stub-serial {
-      font-family: var(--font-display);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.8;
-    }
-
-    .slide[data-slide="4"] .s05-stub-left .s05-stub-serial,
     .slide[data-slide="4"] .s05-stub-left .s05-stub-title,
-    .slide[data-slide="4"] .s05-stub-left .s05-stub-copy-tag,
     .slide[data-slide="4"] .s05-stub-left .s05-amount-value,
     .slide[data-slide="4"] .s05-stub-left .s05-amount-unit {
       color: var(--accent-primary);
     }
 
-    .slide[data-slide="4"] .s05-stub-right .s05-stub-serial,
     .slide[data-slide="4"] .s05-stub-right .s05-stub-title,
-    .slide[data-slide="4"] .s05-stub-right .s05-stub-copy-tag,
     .slide[data-slide="4"] .s05-stub-right .s05-amount-value,
     .slide[data-slide="4"] .s05-stub-right .s05-amount-unit {
       color: var(--s05-rx-green);
-    }
-
-    .slide[data-slide="4"] .s05-stub-copy-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border: 1px solid currentColor;
-      opacity: 0.78;
-      white-space: nowrap;
     }
 
     .slide[data-slide="4"] .s05-stub-title {
@@ -4871,13 +4849,13 @@
         <header class="s05-header" data-anim="reveal">
           <div class="s05-header-left">
             <div class="kicker"><span class="kicker-dot"></span><span>บทที่ 2 • สูตรคำนวณภาษีบุคคลธรรมดา</span></div>
-            <h2 class="h-display s05-title">คำนวณ 2 วิธี แล้ว<span class="hl-cobalt">เทียบจ่ายวิธีที่สูงกว่า</span></h2>
+            <h2 class="h-display s05-title">คำนวณทั้ง 2 วิธี แล้ว<span class="hl-cobalt">จ่ายยอดที่สูงกว่า</span></h2>
           </div>
 
-          <div class="s05-case-indicator" aria-live="polite" aria-label="ตัวบ่งชี้กรณีคำนวณอัตโนมัติ">
-            <span class="s05-case-tab is-active" id="s05TabCaseA" data-case="A">กรณี A: หักเหมา 60%</span>
+          <div class="s05-case-indicator" aria-live="polite" aria-label="ตัวบ่งชี้วิธีหักค่าใช้จ่ายที่แสดงอยู่">
+            <span class="s05-case-tab is-active" id="s05TabCaseA" data-case="A">ถ้าหักค่าใช้จ่ายเหมา 60%</span>
             <span class="s05-case-arrow" aria-hidden="true">&lt;-&gt;</span>
-            <span class="s05-case-tab" id="s05TabCaseB" data-case="B">กรณี B: หักจริง 85%</span>
+            <span class="s05-case-tab" id="s05TabCaseB" data-case="B">ถ้าหักตามจริง (ร้านนี้ 85%)</span>
             <div class="s05-progress-track" aria-hidden="true">
               <div class="s05-progress-fill" id="s05ProgressFill"></div>
             </div>
@@ -4906,7 +4884,7 @@
         </div>
 
         <!-- 3. Center Dual Carbon-Copy Tear-Off Stubs -->
-        <div class="s05-slip-arena" data-anim="reveal" aria-label="คู่ฉบับบิลคำนวณภาษีร้านยา 2 วิธี">
+        <div class="s05-slip-arena" data-anim="reveal" aria-label="เปรียบเทียบภาษีร้านยา 2 วิธี">
           <div class="s05-dual-slip">
 
             <!-- Left Stub: Method 1 -->
@@ -4929,7 +4907,7 @@
                     <line x1="30" y1="112" x2="150" y2="112" stroke-width="2"/>
                     <text x="90" y="61" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">ม.48(1)</text>
                     <text x="90" y="99" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="25" font-weight="700">จ่ายวิธีนี้</text>
-                    <text x="90" y="136" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="19" font-weight="700" letter-spacing="2">MAX</text>
+                    <text x="90" y="136" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="19" font-weight="700">สูงกว่า</text>
                   </g>
                 </svg>
               </div>
@@ -4937,10 +4915,8 @@
               <div>
                 <div class="s05-stub-head">
                   <div>
-                    <div class="s05-stub-serial">STUB A / NO. 01</div>
-                    <h3 class="s05-stub-title">วิธีที่ 1: เงินได้สุทธิ</h3>
+                    <h3 class="s05-stub-title">วิธีที่ 1: คิดจากเงินได้สุทธิ</h3>
                   </div>
-                  <span class="s05-stub-copy-tag">ต้นฉบับ ภ.ง.ด.90</span>
                 </div>
 
                 <div class="s05-stub-formula">
@@ -4949,7 +4925,7 @@
 
                 <div class="s05-ledger-rows s05-tabular">
                   <div class="s05-ledger-row">
-                    <span class="s05-ledger-label">ยอดขายรวม 40(8)</span>
+                    <span class="s05-ledger-label">รายได้ (ยอดขายทั้งปี)</span>
                     <span class="s05-ledger-val">2,000,000 บ.</span>
                   </div>
                   <div class="s05-ledger-row">
@@ -4965,17 +4941,17 @@
 
               <div>
                 <div class="s05-amount-block">
-                  <span class="s05-amount-caption">ภาษีตามอัตราก้าวหน้า</span>
+                  <span class="s05-amount-caption">ภาษีวิธีที่ 1 (คิดเป็นขั้น)</span>
                   <div class="s05-amount-figure-wrap">
                     <div class="s05-highlighter-swipe is-on" id="s05HlM1" aria-hidden="true"></div>
                     <span class="s05-amount-value s05-tabular" id="s05M1Amount">63,500</span>
                     <span class="s05-amount-unit">บ.</span>
                   </div>
-                  <div class="s05-amount-subline s05-tabular" id="s05M1Subline">สุทธิ 740,000 บ.</div>
+                  <div class="s05-amount-subline s05-tabular" id="s05M1Subline">เงินได้สุทธิ 740,000 บ.</div>
                 </div>
 
                 <div class="s05-stub-foot-left">
-                  <span>0-150,000 บ. ยกเว้น | ส่วนเกินคิดขั้นบันได 5%-35%</span>
+                  <span>เงินได้สุทธิ 150,000 บ. แรกไม่เสียภาษี | ส่วนที่เกิน 5%-35%</span>
                   <span class="s05-foot-badge-blue">วิธีที่ 1</span>
                 </div>
               </div>
@@ -5008,7 +4984,7 @@
                     <line x1="30" y1="112" x2="150" y2="112" stroke-width="2"/>
                     <text x="90" y="61" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">ม.48(2)</text>
                     <text x="90" y="99" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="25" font-weight="700">จ่ายวิธีนี้</text>
-                    <text x="90" y="136" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="19" font-weight="700" letter-spacing="2">MAX</text>
+                    <text x="90" y="136" text-anchor="middle" fill="#B8381E" stroke="none" font-family="Mitr, Noto Sans Thai, sans-serif" font-size="19" font-weight="700">สูงกว่า</text>
                   </g>
                 </svg>
               </div>
@@ -5016,23 +4992,21 @@
               <div>
                 <div class="s05-stub-head">
                   <div>
-                    <div class="s05-stub-serial">STUB B / NO. 02</div>
-                    <h3 class="s05-stub-title">วิธีที่ 2: เงินได้พึงประเมิน</h3>
+                    <h3 class="s05-stub-title">วิธีที่ 2: คิดจากรายได้ก่อนหัก</h3>
                   </div>
-                  <span class="s05-stub-copy-tag">สำเนาขั้นต่ำ 0.5%</span>
                 </div>
 
                 <div class="s05-stub-formula">
-                  เงินได้ 40(2)-(8) x 0.5% (ไม่รวมเงินเดือน 40(1))
+                  รายได้ทุกทาง (ยกเว้นเงินเดือน) x 0.5% ไม่หักอะไรเลย
                 </div>
 
                 <div class="s05-ledger-rows s05-tabular">
                   <div class="s05-ledger-row">
-                    <span class="s05-ledger-label">ยอดขายก่อนหักค่าใช้จ่าย</span>
+                    <span class="s05-ledger-label">รายได้ (ยอดขายทั้งปี)</span>
                     <span class="s05-ledger-val">2,000,000 บ.</span>
                   </div>
                   <div class="s05-ledger-row">
-                    <span class="s05-ledger-label">อัตราภาษีเหมาขั้นต่ำ</span>
+                    <span class="s05-ledger-label">อัตราขั้นต่ำ</span>
                     <span class="s05-ledger-val">0.5%</span>
                   </div>
                   <div class="s05-ledger-row">
@@ -5044,18 +5018,18 @@
 
               <div>
                 <div class="s05-amount-block">
-                  <span class="s05-amount-caption">ภาษีขั้นต่ำจากยอดขาย</span>
+                  <span class="s05-amount-caption">ภาษีวิธีที่ 2 (ขั้นต่ำ)</span>
                   <div class="s05-amount-figure-wrap">
                     <div class="s05-highlighter-swipe" id="s05HlM2" aria-hidden="true"></div>
                     <span class="s05-amount-value s05-tabular" id="s05M2Amount">10,000</span>
                     <span class="s05-amount-unit">บ.</span>
                   </div>
-                  <div class="s05-amount-subline s05-tabular">คงที่ 10,000 บ. ทั้งสองกรณี</div>
+                  <div class="s05-amount-subline s05-tabular">หักค่าใช้จ่ายแบบไหน ยอดนี้ก็เท่าเดิม</div>
                 </div>
 
                 <div class="s05-exemption-note">
-                  <span>ยกเว้นวิธีที่ 2 หากคำนวณได้ &lt;= 5,000 บ. (ยอดขาย &lt;= 1,000,000 บ.)</span>
-                  <span class="s05-exemption-badge">กรณีนี้ไม่ยกเว้น</span>
+                  <span>ถ้าวิธีที่ 2 คิดได้ไม่เกิน 5,000 บ. ให้จ่ายตามวิธีที่ 1</span>
+                  <span class="s05-exemption-badge">ร้านนี้เกิน จึงต้องเทียบ</span>
                 </div>
               </div>
             </article>
@@ -5067,7 +5041,7 @@
         <footer class="s05-footer" data-anim="reveal">
           <div class="s05-pen-note">
             <span class="s05-pen-dot" aria-hidden="true"></span>
-            <span class="s05-pen-note-text is-case-a" id="s05PenNoteText">กรณี A จ่าย <strong class="s05-tabular">63,500 บ.</strong> (วิธีที่ 1)</span>
+            <span class="s05-pen-note-text is-case-a" id="s05PenNoteText">ถ้าหักเหมา จ่าย <strong class="s05-tabular">63,500 บ.</strong> ไม่ใช่ 10,000 เพราะต้องจ่ายยอดที่สูงกว่า</span>
           </div>
           <div class="s05-pause-hint">
             <span>ชี้เมาส์เพื่อหยุดดูตัวเลข</span>
@@ -5918,7 +5892,7 @@
                 <td class="s20-slide">S05</td>
                 <td class="s20-topic">ป้ายใต้ตรายาง</td>
                 <td class="s20-old"><del>ยกเว้น</del></td>
-                <td class="s20-new"><strong>กรณีนี้ไม่ยกเว้น</strong><span>แก้คำให้ตรงกับตัวอย่าง</span></td>
+                <td class="s20-new"><strong>ร้านนี้เกิน จึงต้องเทียบ</strong><span>แก้คำให้ตรงกับตัวอย่าง</span></td>
                 <td class="s20-ref">แก้คำ</td>
               </tr>
               <tr>
@@ -6860,19 +6834,19 @@
           expenseLabel: 'หักค่าใช้จ่าย (เหมา 60%)',
           expenseVal: '-1,200,000 บ.',
           m1Amount: '63,500',
-          m1Subline: 'สุทธิ 740,000 บ.',
-          footerHtml: 'กรณี A จ่าย <strong class="s05-tabular">63,500 บ.</strong> (วิธีที่ 1)',
+          m1Subline: 'เงินได้สุทธิ 740,000 บ.',
+          footerHtml: 'ถ้าหักเหมา จ่าย <strong class="s05-tabular">63,500 บ.</strong> ไม่ใช่ 10,000 เพราะต้องจ่ายยอดที่สูงกว่า',
           footerClass: 's05-pen-note-text is-case-a',
           progressColor: '#1D56A5'
         },
         B: {
           id: 'B',
           winner: 'M2',
-          expenseLabel: 'หักค่าใช้จ่าย (จริง 85%)',
+          expenseLabel: 'หักค่าใช้จ่ายตามจริง มีหลักฐาน (85%)',
           expenseVal: '-1,700,000 บ.',
           m1Amount: '4,500',
-          m1Subline: 'สุทธิ 240,000 บ.',
-          footerHtml: 'กรณี B จ่าย <strong class="s05-tabular">10,000 บ.</strong> (วิธีที่ 2: ขั้นต่ำ 0.5%)',
+          m1Subline: 'เงินได้สุทธิ 240,000 บ. ไม่คิด 150,000 แรก เหลือ 90,000 x 5%',
+          footerHtml: 'ถ้าหักตามจริง จ่าย <strong class="s05-tabular">10,000 บ.</strong> ไม่ใช่ 4,500 เพราะต้องจ่ายยอดที่สูงกว่า',
           footerClass: 's05-pen-note-text is-case-b',
           progressColor: '#008B45'
         }
