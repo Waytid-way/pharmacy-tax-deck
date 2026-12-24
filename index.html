@@ -2595,8 +2595,6 @@
       z-index: 15;
       pointer-events: none;
       contain: strict;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
       transition: opacity 0.32s ease;
     }
 
@@ -6520,33 +6518,328 @@
       let snowW = 1280;
       let snowH = 720;
       let snowDpr = 1;
-      const MAX_FLAKES = 48;
-      const flakes = new Float32Array(MAX_FLAKES * 7); // x, y, vy, size, tier, freq, phase
-
-      function initFlakes() {
-        for (let i = 0; i < MAX_FLAKES; i++) {
-          const o = i * 7;
-          const r = i / MAX_FLAKES;
-          const tier = r < 0.6 ? 0 : (r < 0.9 ? 1 : 2);
-          flakes[o] = Math.random() * snowW;
-          flakes[o + 1] = Math.random() * snowH;
-          flakes[o + 2] = tier === 0 ? (14 + Math.random() * 8) : (tier === 1 ? (24 + Math.random() * 12) : (38 + Math.random() * 14));
-          flakes[o + 3] = tier === 0 ? 2 : (tier === 1 ? 3 : 4);
-          flakes[o + 4] = tier;
-          flakes[o + 5] = 0.6 + Math.random() * 0.9;
-          flakes[o + 6] = Math.random() * Math.PI * 2;
-        }
-      }
+      /* หิมะเกาะหัวเรื่อง: หาแนวขอบบนของตัวอักษรจากพิกเซล แบ่งเป็นกองตามชั้น แล้วให้เกล็ดตกลงมาเติม
+         วิธีหาแนวและแบ่งกองอ้างอิงจาก snow-letters, Copyright (c) 2026 nnikolajev, MIT License
+         ปรับสำหรับภาษาไทย: ชิ้นเตี้ย (สระบน วรรณยุกต์) ได้หิมะบางหรือไม่มี เพื่อไม่ให้อ่านผิด */
+      const SNOW_EDGE = '#3F7FC4';
+      const SNOW_DEPTH = 0.155;   // ความหนาสูงสุด เทียบกับขนาดตัวอักษร
+      const SNOW_START = 0.3;     // หนาตั้งต้นเมื่อเปิดหน้า
+      const SNOW_FILL_SEC = 5;    // เวลาจนเต็ม
+      const SNOW_FLAKE_CAP = 32;  // ครึ่งหนึ่งของตัวทดลอง (64)
+      const ts = { slide: null, key: '', since: 0, born: 0, piles: [], box: null, texts: [], flakes: [], light: false, done: false };
 
       function resizeSnow() {
         if (!snowCanvas || !snowCtx) return;
-        snowW = Math.max(320, window.innerWidth || 1280);
-        snowH = Math.max(320, window.innerHeight || 720);
+        snowW = window.innerWidth || 1280;
+        snowH = window.innerHeight || 720;
         snowDpr = Math.min(window.devicePixelRatio || 1, 2);
         snowCanvas.width = Math.floor(snowW * snowDpr);
         snowCanvas.height = Math.floor(snowH * snowDpr);
+        ts.key = '';
+      }
+
+      function titleLines(title) {
+        const runs = [];
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!node.data.trim()) continue;
+          const cs = getComputedStyle(node.parentElement);
+          let cur = null;
+          for (let i = 0; i < node.data.length; i++) {
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const b = range.getClientRects()[0];
+            if (!b) continue;
+            if (!cur || (b.width > 0 && Math.abs(b.top - cur.top) > b.height * 0.4)) {
+              cur = { from: i, to: i + 1, top: b.top, node, cs };
+              runs.push(cur);
+            } else cur.to = i + 1;
+          }
+        }
+        const lines = [];
+        runs.forEach((r) => {
+          range.setStart(r.node, r.from);
+          range.setEnd(r.node, r.to);
+          const b = range.getBoundingClientRect();
+          const text = r.node.data.slice(r.from, r.to).replace(/\s+/g, ' ');
+          if (b.width <= 1 || !text.trim()) return;
+          const mid = b.top + b.height / 2;
+          let line = lines.find((l) => Math.abs(l.mid - mid) < b.height * 0.4);
+          if (!line) lines.push(line = { mid, runs: [] });
+          line.runs.push({ text, cs: r.cs, x: b.left, y: b.top, w: b.width, h: b.height });
+        });
+        return lines.sort((a, b) => a.mid - b.mid);
+      }
+
+      // บอกว่าพิกเซลไหนเป็นของชิ้นเตี้ย (สระบน วรรณยุกต์ จุด)
+      function labelMarks(on, w, h, maxH) {
+        const label = new Int32Array(w * h);
+        const isMark = [0];
+        const stack = [];
+        for (let i = 0; i < on.length; i++) {
+          if (!on[i] || label[i]) continue;
+          const id = isMark.length;
+          let top = h;
+          let bottom = 0;
+          const visit = (p) => { if (on[p] && !label[p]) { label[p] = id; stack.push(p); } };
+          visit(i);
+          while (stack.length) {
+            const p = stack.pop();
+            const y = (p / w) | 0;
+            const x = p % w;
+            if (y < top) top = y;
+            if (y > bottom) bottom = y;
+            if (x > 0) visit(p - 1);
+            if (x < w - 1) visit(p + 1);
+            if (y > 0) visit(p - w);
+            if (y < h - 1) visit(p + w);
+          }
+          isMark.push(bottom - top < maxH ? 1 : 0);
+        }
+        return (p) => isMark[label[p]];
+      }
+
+      function buildPiles(title) {
+        const S = snowDpr;
+        const piles = [];
+        let floorAbove = null; // ขอบล่างของบรรทัดก่อนหน้า กันหิมะไปทับ
+        titleLines(title).forEach((line) => {
+          const box = Math.max(...line.runs.map((r) => r.h));
+          const x0 = Math.floor(Math.min(...line.runs.map((r) => r.x)) - box * 0.3);
+          const x1 = Math.ceil(Math.max(...line.runs.map((r) => r.x + r.w)) + box * 0.3);
+          const y0 = Math.floor(Math.min(...line.runs.map((r) => r.y)) - box * 0.3);
+          const y1 = Math.ceil(Math.max(...line.runs.map((r) => r.y + r.h)) + box * 0.2);
+          const w = Math.ceil((x1 - x0) * S);
+          const h = Math.ceil((y1 - y0) * S);
+          const mask = document.createElement('canvas');
+          mask.width = w;
+          mask.height = h;
+          const m = mask.getContext('2d', { willReadFrequently: true });
+          let em = 0;
+          line.runs.forEach((r) => {
+            m.setTransform(1, 0, 0, 1, 0, 0);
+            m.font = `${r.cs.fontStyle} ${r.cs.fontWeight} ${r.cs.fontSize} ${r.cs.fontFamily}`;
+            if ('letterSpacing' in m) m.letterSpacing = r.cs.letterSpacing === 'normal' ? '0px' : r.cs.letterSpacing;
+            const probe = m.measureText(r.text);
+            const zoom = r.h / (probe.fontBoundingBoxAscent + probe.fontBoundingBoxDescent);
+            // ช่องว่างหัวท้ายบรรทัดถูกตัดตอนแสดงผล เลือกข้อความที่กว้างตรงกับของจริงที่สุด
+            const off = (t) => Math.abs(m.measureText(t).width * zoom - r.w);
+            const text = [r.text, r.text.trimEnd(), r.text.trimStart(), r.text.trim()].reduce((a, b) => (off(b) < off(a) ? b : a));
+            em = Math.max(em, parseFloat(r.cs.fontSize) * zoom);
+            m.setTransform(S * r.w / m.measureText(text).width, 0, 0, S * zoom, (r.x - x0) * S, (r.y - y0 + probe.fontBoundingBoxAscent * zoom) * S);
+            m.fillText(text, 0, 0);
+          });
+          const px = m.getImageData(0, 0, w, h).data;
+          const on = new Uint8Array(w * h);
+          for (let i = 0; i < on.length; i++) on[i] = px[i * 4 + 3] > 110 ? 1 : 0;
+          const markAt = labelMarks(on, w, h, em * 0.34 * S);
+          const top = new Float32Array(w).fill(-1);
+          const bottom = new Float32Array(w).fill(-1);
+          const mark = new Uint8Array(w);
+          for (let x = 0; x < w; x++) {
+            for (let y = 0; y < h; y++) if (on[y * w + x]) { top[x] = y; mark[x] = markAt(y * w + x); break; }
+            for (let y = h - 1; y >= 0; y--) if (on[y * w + x]) { bottom[x] = y; break; }
+          }
+          const heads = [...top].filter((v, x) => v >= 0 && !mark[x]).sort((a, b) => a - b);
+          const lowest = (heads[(heads.length * 0.4) | 0] || 0) + em * 0.2 * S; // ต่ำกว่านี้คือด้านในตัวอักษร
+          const step = Math.max(2, em * 0.06 * S);
+          const span = Math.max(2, Math.round(em * 0.04 * S));
+          let i = 0;
+          while (i < w) {
+            if (top[i] < 0) { i++; continue; }
+            const s = i++;
+            while (i < w && top[i] >= 0 && mark[i] === mark[s] && Math.abs(top[i] - top[i - 1]) <= step) i++;
+            const n = i - s;
+            const width = n / S;
+            if (width < em * 0.05 || top[s] > lowest || (mark[s] && ts.light)) continue;
+            const edge = new Float32Array(n);
+            const full = new Float32Array(n);
+            for (let j = 0; j < n; j++) {
+              const x = x0 + (s + j) / S;
+              const slope = (top[s + Math.min(n - 1, j + span)] - top[s + Math.max(0, j - span)]) / (2 * span);
+              const flat = 1 / (1 + slope * slope * 2.2);
+              const round = Math.min(1, Math.sqrt((Math.min(j, n - 1 - j) + 0.5) / S / (em * 0.09)));
+              const lump = 0.84 + 0.16 * Math.sin(x * 11 / em) * Math.sin(x * 4.2 / em);
+              const small = Math.min(1, width / (em * 0.3)) * (mark[s] ? 0.38 : 1);
+              edge[j] = y0 + top[s + j] / S;
+              const above = floorAbove ? floorAbove(x) : 0;
+              const room = above ? Math.max(0, edge[j] - above - 2) : Infinity;
+              full[j] = Math.min(flat * round * lump * small * em * SNOW_DEPTH, room);
+            }
+            piles.push({ x: x0 + s / S, n, S, em, edge, full, mark: mark[s], fill: new Float32Array(n).fill(prefersReduced() ? 1 : SNOW_START) });
+          }
+          floorAbove = (x) => {
+            const c = Math.round((x - x0) * S);
+            return c >= 0 && c < w && bottom[c] >= 0 ? y0 + bottom[c] / S : 0;
+          };
+        });
+        return piles;
+      }
+
+      function drawPile(p) {
+        const { n, S, em, edge, full, fill } = p;
+        const crest = new Float32Array(n);
+        const r = Math.max(1, Math.round(em * 0.025 * S));
+        let hi = Infinity;
+        let lo = 0;
+        for (let j = 0; j < n; j++) {
+          let sum = 0;
+          let c = 0;
+          for (let k = Math.max(0, j - r); k <= Math.min(n - 1, j + r); k++) { sum += edge[k] - full[k] * fill[k]; c++; }
+          crest[j] = Math.min(edge[j], sum / c);
+          hi = Math.min(hi, crest[j]);
+          lo = Math.max(lo, edge[j]);
+        }
+        const lap = em * (p.mark ? 0.008 : 0.028); // เหลื่อมลงบนตัวอักษรเล็กน้อย ไม่ให้เห็นรอยต่อ
+        const at = (j) => p.x + j / S;
+        const path = new Path2D();
+        path.moveTo(at(0) - 0.6, edge[0] + lap * 0.4);
+        for (let j = 0; j < n; j++) path.lineTo(at(j), crest[j]);
+        path.lineTo(at(n - 1) + 0.6, edge[n - 1] + lap * 0.4);
+        for (let j = n - 1; j >= 0; j--) {
+          path.lineTo(at(j), edge[j] + lap * Math.min(1, (edge[j] - crest[j]) / (em * 0.03)) * (0.75 + 0.25 * Math.sin(at(j) * 24 / em)));
+        }
+        path.closePath();
+        snowCtx.strokeStyle = SNOW_EDGE;
+        snowCtx.lineJoin = 'round';
+        snowCtx.lineWidth = Math.max(1.3, em * 0.034);
+        snowCtx.stroke(path);
+        const g = snowCtx.createLinearGradient(0, hi, 0, lo + lap);
+        g.addColorStop(0.55, '#FFFFFF');
+        g.addColorStop(1, ts.light ? '#7DB7EA' : '#CFE5F7');
+        snowCtx.fillStyle = g;
+        snowCtx.fill(path);
+      }
+
+      // ปุยหิมะนุ่ม: รัศมีรวมเส้นขอบ (px) = 40% ของตัวทดลองแบบ 1 (3.45, 4.85, 7.05)
+      const PUFF_R = [1.4, 1.95, 2.8];
+      const puffCache = {};
+      function puffSprite(tier) {
+        const id = `${tier}@${snowDpr}`;
+        if (puffCache[id]) return puffCache[id];
+        const R = PUFF_R[tier];
+        const box = Math.ceil((R + 1) * 2);
+        const c = document.createElement('canvas');
+        c.width = c.height = Math.ceil(box * snowDpr);
+        const g = c.getContext('2d');
+        g.scale(snowDpr, snowDpr);
+        g.translate(box / 2, box / 2);
+        const disc = (r, fill) => { g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
+        disc(R, SNOW_EDGE);
+        const shade = g.createLinearGradient(0, -R, 0, R);
+        shade.addColorStop(0.5, '#FFFFFF');
+        shade.addColorStop(1, '#BBDAF3');
+        disc(R - 0.6, shade);
+        return (puffCache[id] = { c, box });
+      }
+
+      function newFlake(anywhere) {
+        const b = ts.box;
+        const tier = (Math.random() * 3) | 0; // ก้อนใหญ่อยู่ใกล้กว่า จึงตกเร็วกว่า
+        return {
+          x: Math.random() < 0.6 ? b.left + Math.random() * b.width : Math.random() * snowW,
+          y: anywhere ? Math.random() * b.bottom : -8 - Math.random() * 60,
+          v: 40 + tier * 9 + Math.random() * 24, tier, size: PUFF_R[tier], phase: Math.random() * 6,
+        };
+      }
+
+      function flakeLands(f) {
+        for (const p of ts.piles) {
+          if (f.x < p.x || f.x > p.x + p.n / p.S) continue;
+          const j = Math.min(p.n - 1, Math.round((f.x - p.x) * p.S));
+          if (p.full[j] < p.em * SNOW_DEPTH * 0.1) continue;
+          const y = p.edge[j] - p.full[j] * p.fill[j];
+          if (f.y + f.size < y || f.y > p.edge[j] + p.em * 0.9) continue;
+          if (f.y > y + p.em * 0.12) return true; // ลอดช่องไฟลงมาทับตัวอักษร ให้หายไปเลย
+          const r = p.em * 0.22 * p.S;
+          for (let k = Math.max(0, Math.floor(j - r)); k < Math.min(p.n, j + r); k++) {
+            p.fill[k] = Math.min(1, p.fill[k] + 0.3 * Math.exp(-(((k - j) / (r * 0.5)) ** 2)));
+          }
+          return true;
+        }
+        return false;
+      }
+
+      // จางเมื่อเข้าใกล้ข้อความอื่น ไม่ให้เกล็ดบังตัวหนังสือ
+      function clearOfText(x, y) {
+        let d = 99;
+        for (const t of ts.texts) d = Math.min(d, Math.hypot(Math.max(t.left - x, 0, x - t.right), Math.max(t.top - y, 0, y - t.bottom)));
+        return Math.min(1, Math.max(0, (d - 5) / 16));
+      }
+
+      function textsNear(slide, title, limit) {
+        const out = [];
+        const range = document.createRange();
+        const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!node.data.trim() || title.contains(node) || node.parentElement.closest('script, style, [aria-hidden="true"]')) continue;
+          range.selectNodeContents(node);
+          for (const b of range.getClientRects()) if (b.width > 2 && b.top < limit) out.push(b);
+        }
+        return out;
+      }
+
+      function clearSnow() {
+        snowCtx.setTransform(1, 0, 0, 1, 0, 0);
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
         snowCtx.setTransform(snowDpr, 0, 0, snowDpr, 0, 0);
-        snowCtx.imageSmoothingEnabled = false;
+      }
+
+      function drawSnowStep(dt, nowSec) {
+        if (!snowCtx) return;
+        const slide = document.querySelector('.slide.is-active');
+        const title = slide && slide.querySelector('h1, h2');
+        if (!title) { clearSnow(); return; }
+        const b = title.getBoundingClientRect();
+        // รอให้หัวเรื่องหยุดขยับและตัวเลขนับจบก่อน จึงเริ่มเกาะ
+        const key = `${slide.dataset.slide}|${[b.left, b.top, b.width, b.height].map((v) => Math.round(v * 2)).join()}|${title.textContent}`;
+        if (key !== ts.key) {
+          ts.key = key;
+          ts.since = nowSec;
+          ts.piles = [];
+          ts.done = false;
+          clearSnow();
+        }
+        if (!ts.piles.length) {
+          if (ts.done || nowSec - ts.since < 0.22 || parseFloat(getComputedStyle(title).opacity) < 0.98) return;
+          const c = (getComputedStyle(title).color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+          ts.light = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 > 150;
+          ts.piles = buildPiles(title);
+          if (!ts.piles.length) { ts.done = true; return; }
+          ts.born = nowSec;
+          ts.box = b;
+          ts.texts = textsNear(slide, title, b.bottom + snowH * 0.12);
+          const count = fxMode === 'off' || prefersReduced() ? 0 : Math.min(SNOW_FLAKE_CAP, Math.round(snowW / 44));
+          ts.flakes = Array.from({ length: count }, () => newFlake(true));
+        }
+        if (ts.done) return;
+        const still = prefersReduced();
+        const age = nowSec - ts.born;
+        const base = Math.min(1, SNOW_START + (1 - SNOW_START) * age / SNOW_FILL_SEC);
+        clearSnow();
+        snowCtx.globalAlpha = still ? 1 : Math.min(1, age / 0.5);
+        ts.piles.forEach((p) => {
+          for (let j = 0; j < p.n; j++) if (p.fill[j] < base) p.fill[j] = base;
+          drawPile(p);
+        });
+        const fadeH = snowH * 0.1;
+        ts.flakes.forEach((f, i) => {
+          f.y += f.v * dt;
+          f.x += Math.sin(nowSec * 1.1 + f.phase) * 14 * dt;
+          if (flakeLands(f) || f.y > ts.box.bottom + fadeH) { ts.flakes[i] = newFlake(false); return; }
+          snowCtx.globalAlpha = Math.min(1, Math.max(0, 1 - (f.y - ts.box.bottom) / fadeH)) * clearOfText(f.x, f.y);
+          const s = puffSprite(f.tier);
+          snowCtx.drawImage(s.c, f.x - s.box / 2, f.y - s.box / 2, s.box, s.box);
+        });
+        snowCtx.globalAlpha = 1;
+        if (!ts.flakes.length && (still || base >= 1)) ts.done = true; // ไม่มีอะไรขยับแล้ว ไม่ต้องวาดซ้ำ
+      }
+
+      function shouldAnimateFx() {
+        return fxUserEnabled && !document.hidden && !fxDrawerOpen;
       }
 
       function renderSnowmanFrame(frameIdx) {
@@ -6573,57 +6866,10 @@
         }
       }
 
-      function activeFlakeCount() {
-        if (fxMode === 'off') return 0;
-        const area = snowW * snowH;
-        const base = fxMode === 'full' ? Math.round(area / 28000) : Math.round(area / 52000);
-        const cap = snowW <= 900 ? 14 : (fxMode === 'full' ? 38 : 20);
-        return Math.max(8, Math.min(MAX_FLAKES, Math.min(cap, base)));
-      }
-
-      function shouldAnimateFx() {
-        return fxUserEnabled && !prefersReduced() && !document.hidden && !fxDrawerOpen && fxMode !== 'off';
-      }
-
       function stopSnowLoop() {
         if (snowRafId !== null) {
           cancelAnimationFrame(snowRafId);
           snowRafId = null;
-        }
-      }
-
-      function drawSnowStep(dt, nowSec) {
-        if (!snowCtx) return;
-        const count = activeFlakeCount();
-        snowCtx.clearRect(0, 0, snowW, snowH);
-        const farCol = fxDark ? 'rgba(251, 247, 238, 0.30)' : 'rgba(157, 180, 204, 0.35)';
-        const midCol = fxDark ? 'rgba(230, 239, 247, 0.42)' : 'rgba(143, 166, 191, 0.42)';
-        const nearCol = fxDark ? 'rgba(230, 239, 247, 0.50)' : 'rgba(29, 86, 165, 0.20)';
-
-        for (let i = 0; i < count; i++) {
-          const o = i * 7;
-          const tier = flakes[o + 4];
-          const sz = flakes[o + 3];
-          const wind = (tier === 0 ? 4 : (tier === 1 ? 8 : 13)) + Math.sin(nowSec * flakes[o + 5] + flakes[o + 6]) * (tier === 0 ? 5 : 10);
-          flakes[o] += wind * dt;
-          flakes[o + 1] += flakes[o + 2] * dt;
-          if (flakes[o + 1] > snowH + sz) {
-            flakes[o + 1] = -sz;
-            flakes[o] = Math.random() * snowW;
-          }
-          if (flakes[o] > snowW + sz) flakes[o] = -sz;
-          else if (flakes[o] < -sz) flakes[o] = snowW + sz;
-
-          const px = Math.floor(flakes[o]);
-          const py = Math.floor(flakes[o + 1]);
-          snowCtx.fillStyle = tier === 0 ? farCol : (tier === 1 ? midCol : nearCol);
-          if (tier === 2 && (i % 2 === 0)) {
-            // Crisp 3-pixel cross crystal
-            snowCtx.fillRect(px, py - 2, 2, 6);
-            snowCtx.fillRect(px - 2, py, 6, 2);
-          } else {
-            snowCtx.fillRect(px, py, sz, sz);
-          }
         }
       }
 
@@ -6638,7 +6884,7 @@
           drawSnowStep(snowAcc, ts / 1000);
           snowAcc = 0;
         }
-        if (manAcc >= 0.48) {
+        if (manAcc >= 0.48 && fxMode !== 'off' && !prefersReduced()) {
           manStep = (manStep + 1) % SNOWMAN_PLAYLIST.length;
           renderSnowmanFrame(SNOWMAN_PLAYLIST[manStep]);
           manAcc = 0;
@@ -6647,7 +6893,7 @@
       }
 
       function syncFxState() {
-        const showSnow = fxUserEnabled && !prefersReduced() && !fxDrawerOpen && fxMode !== 'off';
+        const showSnow = fxUserEnabled && !fxDrawerOpen;
         const showMan = fxUserEnabled && !fxDrawerOpen && fxMode !== 'off';
         if (btnFxToggle) {
           btnFxToggle.setAttribute('aria-pressed', String(fxUserEnabled));
@@ -6667,7 +6913,7 @@
           }
         } else {
           stopSnowLoop();
-          if (snowCtx && !showSnow) snowCtx.clearRect(0, 0, snowW, snowH);
+          if (snowCtx && !showSnow) { clearSnow(); ts.key = ''; }
         }
       }
 
@@ -6684,10 +6930,9 @@
         if (shouldAnimateFx()) drawSnowStep(0, performance.now() / 1000);
       });
       if (reducedMQ && typeof reducedMQ.addEventListener === 'function') {
-        reducedMQ.addEventListener('change', syncFxState);
+        reducedMQ.addEventListener('change', () => { ts.key = ''; syncFxState(); });
       }
       resizeSnow();
-      initFlakes();
 
       /* === S02 THERMAL RECEIPT STEPPER FEED + RUBBER STAMP SLAM === */
       let receiptRafId = null;
