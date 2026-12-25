@@ -821,6 +821,7 @@
 
     .deck-hud-zone:hover .deck-hud,
     .deck-hud-zone:focus-within .deck-hud,
+    .deck-hud-zone.is-peek .deck-hud,
     .deck-hud-zone.is-pinned .deck-hud {
       opacity: 1;
       transform: translateY(0) scale(1);
@@ -830,6 +831,7 @@
 
     .deck-hud-zone:hover .deck-hud-handle,
     .deck-hud-zone:focus-within .deck-hud-handle,
+    .deck-hud-zone.is-peek .deck-hud-handle,
     .deck-hud-zone.is-pinned .deck-hud-handle {
       opacity: 0;
       transform: translateY(6px);
@@ -4538,7 +4540,7 @@
     .ed-pill { display: none; position: absolute; bottom: 6px; font: 600 11.5px/1 var(--font-body); white-space: nowrap; background: rgba(28,36,52,.92); color: #FBF7EE; border-radius: 999px; padding: 6px 11px; pointer-events: none; }
     .ed-pending:not(.ed-on) .ed-pill:not(:empty) { display: block; }
     .ed-pending .deck-hud-handle { display: none; }
-    .deck-hud-zone:hover .ed-pill, .deck-hud-zone:focus-within .ed-pill, .deck-hud-zone.is-pinned .ed-pill { display: none !important; }
+    .deck-hud-zone:hover .ed-pill, .deck-hud-zone:focus-within .ed-pill, .deck-hud-zone.is-peek .ed-pill, .deck-hud-zone.is-pinned .ed-pill { display: none !important; }
 
     .ed-on .ed-only { display: inline-flex !important; }
     .ed-on #btnPlayPause, .ed-on #btnFxToggle, .ed-on #btnEdit, .ed-on #editSep, .ed-on .deck-progress-ring, .ed-on #pixelSnowman, .ed-on .deck-hud-handle { display: none !important; }
@@ -6744,10 +6746,24 @@ else if (lost().length) { say(`มีข้อความที่แก้ไ�
         if (typeof syncFxState === 'function') syncFxState();
       }
 
+      // โชว์แผง 5 วินาที นับตั้งแต่เห็นหน้าเด็คจริง (เปิดแท็บค้างไว้เบื้องหลังยังไม่นับ) เปลี่ยนสไลด์เมื่อไรซ่อนทันที
+      const PEEK_MS = 5000;
+      let peekTimer = null;
+      function endPeek() {
+        clearTimeout(peekTimer);
+        deckHudZone.classList.remove('is-peek');
+      }
+      function startPeek() {
+        if (document.hidden) { document.addEventListener('visibilitychange', startPeek, { once: true }); return; }
+        deckHudZone.classList.add('is-peek');
+        peekTimer = setTimeout(endPeek, PEEK_MS);
+      }
+
       function goTo(nextIdx) {
         const target = ((nextIdx % slides.length) + slides.length) % slides.length;
         const prev = slides[index];
         if (prev && prev !== slides[target]) {
+          endPeek();
           killAnimations(prev);
           prev.classList.remove('is-active');
         }
@@ -8083,6 +8099,7 @@ else if (lost().length) { say(`มีข้อความที่แก้ไ�
 
       syncPlayUI();
       goTo(0);
+      startPeek();
     })();
   </script>
 </body>
