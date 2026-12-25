@@ -4522,6 +4522,56 @@
         page-break-after: always;
       }
     }
+
+    /* === v3.15 แก้ข้อความบนสไลด์ === */
+    .hud-btn:focus-visible { outline: 2px solid #F7D774; outline-offset: 2px; }
+    .hud-btn[disabled] { opacity: .38; cursor: default; }
+    .hud-btn[hidden] { display: none; }
+    .hud-btn.primary { background: #F7D774; color: #1C2434; }
+    .hud-btn.primary:hover { background: #FFE391; }
+    .hud-sep { width: 1px; height: 20px; background: rgba(251,247,238,.24); }
+    .ed-only, .pend-only { display: none !important; }
+    .ed-pending:not(.ed-on) .hud-btn.pend-only { display: inline-flex !important; }
+    .ed-pending:not(.ed-on) .hud-sep.pend-only { display: block !important; }
+    .ed-pending:not(.ed-on) .deck-hud-zone { width: min(780px, 96vw); }
+    .ed-badge { background: #F7D774; color: #1C2434; border-radius: 999px; font-size: .68rem; padding: 0 6px; }
+    .ed-pill { display: none; position: absolute; bottom: 6px; font: 600 11.5px/1 var(--font-body); white-space: nowrap; background: rgba(28,36,52,.92); color: #FBF7EE; border-radius: 999px; padding: 6px 11px; pointer-events: none; }
+    .ed-pending:not(.ed-on) .ed-pill:not(:empty) { display: block; }
+    .ed-pending .deck-hud-handle { display: none; }
+    .deck-hud-zone:hover .ed-pill, .deck-hud-zone:focus-within .ed-pill, .deck-hud-zone.is-pinned .ed-pill { display: none !important; }
+
+    .ed-on .ed-only { display: inline-flex !important; }
+    .ed-on #btnPlayPause, .ed-on #btnFxToggle, .ed-on #btnEdit, .ed-on #editSep, .ed-on .deck-progress-ring, .ed-on #pixelSnowman, .ed-on .deck-hud-handle { display: none !important; }
+    .ed-on .deck-hud-zone { width: 100vw; height: auto; padding-bottom: 12px; }
+    .ed-on .deck-hud { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+    .ed-on .hud-counter { width: auto; }
+    html.ed-on, .ed-on body { background: #E4DCCB; }
+    .ed-on .deck { transform: scale(var(--ed-k)); transform-origin: 50% 0; box-shadow: 0 0 0 4px #1D56A5, 0 10px 30px rgba(28,36,52,.25); background: var(--bg-cream, #FBF7EE); }
+    .ed-on .chapter-drawer { bottom: 90px; }
+    .ed-local { font-size: .78rem; font-weight: 600; white-space: nowrap; border: 1px solid #F7D774; color: #F7D774; border-radius: 999px; padding: 3px 9px; }
+    .ed-count { font-size: .8rem; font-weight: 600; white-space: nowrap; color: #FBF7EE; opacity: .8; padding: 0 4px; }
+    .ed-count.has { color: #F7D774; opacity: 1; }
+    ed-t { border-radius: 4px; outline: 2px dashed transparent; outline-offset: 2px; cursor: text; pointer-events: auto; position: relative; }
+    .ed-on .s05-amount-caption ed-t, .ed-on .s05-amount-subline ed-t { z-index: 5; } /* กล่องตัวเลขใหญ่คลุมบรรทัดข้างเคียง คลิกไม่ติด */
+    .ed-on ed-t { overflow-wrap: inherit; line-break: inherit; -webkit-line-break: auto; } /* ค่าเบราว์เซอร์ของ contenteditable ตัดกลางตัวเลขได้ */
+    .ed-flash ed-t { outline-color: #D99A00; }
+    .ed-on ed-t:hover { outline: 2px solid #D99A00; }
+    .ed-on ed-t:focus { outline: 2px solid #1D56A5; outline-offset: 0; box-shadow: 0 0 0 4px #F7D774; } /* ไม่ใส่พื้น: กล่องหัวเรื่องสูงกว่าบรรทัด จะบังบรรทัดข้างเคียง */
+    .ed-on ed-t.changed:not(:focus) { box-shadow: 0 3px 0 #D99A00; }
+    .ed-on [data-lock]:hover, .ed-on [data-lock]:focus-visible { outline: 2px dashed #7A7466; outline-offset: 3px; cursor: not-allowed; }
+    .ed-measure * { animation: none !important; transition: none !important; }
+
+    .ed-pop { position: fixed; z-index: 60; max-width: 360px; background: rgba(28,36,52,.97); color: #FBF7EE; border: 1px solid rgba(251,247,238,.2); border-radius: 12px; padding: 10px 12px; font: 600 13.5px/1.5 var(--font-body); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+    .ed-pop[hidden] { display: none; }
+    .ed-pop svg { vertical-align: -2px; margin-right: 6px; }
+    .ed-pop.warn { border: 2px solid #F7D774; max-height: 70vh; overflow: auto; }
+    .ed-pop b { color: #F7D774; }
+    .ed-pop hr { border: 0; border-top: 1px solid rgba(251,247,238,.24); margin: 8px 0; }
+    .ed-pop .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .ed-pop textarea { display: block; width: 320px; max-width: 100%; margin-top: 8px; font: 400 13px/1.45 var(--font-body); }
+    .ed-toast { left: 50%; transform: translateX(-50%); width: max-content; max-width: min(620px, 92vw); bottom: 86px; }
+    .ed-toast .hud-btn { margin-left: 10px; }
+    @media print { .ed-pop, .ed-pill { display: none !important; } }
   </style>
 </head>
 <body>
@@ -6007,11 +6057,454 @@
       <span id="fxToggleLabel">หิมะ</span>
     </button>
     <button type="button" class="hud-btn" id="btnDrawer" aria-expanded="false" aria-controls="chapterDrawer">สารบัญ</button>
+    <span class="hud-sep" id="editSep"></span>
+    <button type="button" class="hud-btn" id="btnEdit" aria-label="แก้ไขข้อความบนสไลด์">แก้ไข</button>
     </nav>
   </div>
 
-  <script>
+  <script id="editScript">
+/* v3.15 แก้ข้อความบนสไลด์ (รันก่อนสคริปต์เด็ค)
+   แหล่งจริงมีที่เดียวคือ state.edits หน้าจอ ตัวนับ ป้าย และไฟล์ดาวน์โหลดวาดตามรายการนี้ */
+(() => {
+const H = document.documentElement, pristine = H.cloneNode(true);   // ต้นฉบับก่อนสคริปต์แตะ DOM
+const $ = (s) => document.querySelector(s);
+const slides = [...document.querySelectorAll('.slide')], hud = $('#deckHud');
+const KEY = 'edit-deck' + (H.dataset.editCopy || '');
+const WHERE = H.dataset.editCopy ? 'ในไฟล์นี้' : 'ในเครื่องนี้';
+const fmt = (v) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 });
+const norm = (s) => s.replace(/[ \t\r\n\f]+/g, ' ').trim();
+const squash = (s) => s.replace(/\s+/g, '');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nums = (s) => (s.match(/\d[\d,.]*/g) || []).map((n) => n.replace(/[,.]+$/, '').replace(/,/g, '')).join(' ');
+
+/* ---------- จุดบนสไลด์ ---------- */
+const LOOP = 'ส่วนนี้สลับข้อความเองอัตโนมัติ ถ้าแก้จะถูกเขียนทับ';
+const LOCKS = [
+  ['svg', 'ข้อความในภาพวาด แก้ตรงนี้ไม่ได้'],
+  ['[id^="s05M1"],#s05PenNoteText,#s05PauseStatus,#s08Profit,#s12RhythmText,#s12PosCue,#s12StateEyebrow,#s12DeltaHeadline,#s12DeltaDetail,#s12PauseHint', LOOP],
+];
+const items = [];   // {slide, old, nth, of, count, raw, node|el, field, cur, lock}
+slides.forEach((slide) => {
+  const here = [], seen = {};
+  const add = (it) => { const k = (it.count ? '#' : '') + it.old; it.nth = seen[k] = (seen[k] ?? -1) + 1; it.key = k; it.cur = it.old; it.slide = +slide.dataset.slide + 1; here.push(it); };
+  const w = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+  for (let node; (node = w.nextNode());) {
+    const old = norm(node.data), p = node.parentElement;
+    if (!old || p.closest('script,style')) continue;
+    const lock = LOCKS.find(([sel]) => p.closest(sel));
+    if (lock) p.closest(lock[0]).dataset.lock = lock[1];
+    const el = p.closest('[data-count-to]');
+    const text = { node, old, raw: node.data, lock: !!lock };
+    add(text);
+    if (el && !lock) add(text.counter = { el, count: true, old: el.dataset.countTo, raw: node.data });
+  }
+  here.forEach((it) => { it.of = seen[it.key] + 1; items.push(it); });
+});
+const editable = items.filter((it) => !it.lock && !it.counter);
+const keyOf = (e) => [e.slide, e.count ? 1 : 0, e.old, e.nth, e.of].join('\u0001');
+const byKey = new Map(editable.map((it) => [keyOf(it), it]));
+const textFor = (it, v) => it.count ? (v === it.old ? it.raw : fmt(v))
+  : v === it.old ? it.raw : it.raw.match(/^\s*/)[0] + v + it.raw.match(/\s*$/)[0];
+const shown = (it, v) => it.count ? fmt(v) : v;
+function write(it, v) {
+  if (it.count) it.el.setAttribute('data-count-to', v);
+  (it.field || it.el || it.node).textContent = textFor(it, v);
+  it.cur = v;
+}
+function read(it) {
+  let t = it.field.textContent;
+  if (!it.raw.includes('\u00a0')) t = t.replace(/\u00a0/g, ' ');   // เบราว์เซอร์แทรก &nbsp; ตอนพิมพ์
+  return norm(t);
+}
+
+/* ---------- สถานะและการเก็บ ---------- */
+let state = { edits: [], hist: [] }, lastRaw = null, saveWarn = '', saidWarn = '', burst = null, on = false;
+const NOSAVE = 'เครื่องนี้เก็บการแก้ไม่ได้ ปิดหรือรีเฟรชแล้วจะหาย ให้กด “บันทึกเป็นไฟล์” ก่อน';
+const validEntry = (e) => e && typeof e.old === 'string' && typeof e.new === 'string' && Number.isInteger(e.slide) && (!e.count || /^\d+$/.test(e.new));
+const validList = (l) => Array.isArray(l) && l.every(validEntry);
+const merged = (e) => !byKey.has(keyOf(e)) && editable.some((it) => it.slide === e.slide && !!it.count === !!e.count && it.old === e.new);
+const lost = () => state.edits.filter((e) => !byKey.has(keyOf(e)));
+const applied = () => state.edits.length - lost().length;
+function render() {
+  const want = new Map(state.edits.map((e) => [keyOf(e), e.new]));
+  byKey.forEach((it, k) => { const v = want.get(k) ?? it.old; if (v !== it.cur && it !== burst?.it) write(it, v); });
+}
+function save() {
+  const put = (s) => { const raw = JSON.stringify(s); localStorage.setItem(KEY, raw); lastRaw = raw; };
+  try { put(state); saveWarn = ''; }
+  catch (_) {
+    try { put({ edits: state.edits, hist: [] }); saveWarn = 'ที่เก็บในเครื่องเต็ม บันทึกข้อความได้ แต่ย้อนหลังรีเฟรชไม่ได้'; }
+    catch (__) { saveWarn = NOSAVE; }
+  }
+  if (saveWarn && saveWarn !== saidWarn) say(saveWarn, 0);
+  saidWarn = saveWarn;
+}
+/* อ่านของที่เก็บ (ตอนเปิด และเมื่ออีกแท็บเขียน) */
+function sync() {
+  let raw;
+  try { raw = localStorage.getItem(KEY); } catch (_) { saveWarn = NOSAVE; return false; }
+  if (raw === null || raw === lastRaw) return false;
+  lastRaw = raw;
+  let s = null;
+  try { s = JSON.parse(raw); if (Array.isArray(s)) s = { edits: s }; } catch (_) {}
+  if (!validList(s?.edits)) {
+    try { localStorage.setItem(KEY + '-bad', raw); } catch (_) {}
+    say('ข้อมูลที่บันทึกไว้เสีย จึงแสดงต้นฉบับ (สำรองของเดิมไว้ในเครื่องแล้ว)', 0);
+    return false;
+  }
+  state = { edits: s.edits.filter((e) => !merged(e)), hist: Array.isArray(s.hist) ? s.hist.filter(validList) : [] };
+  render();
+  return true;
+}
+const pushHist = () => { state.hist.push(state.edits); if (state.hist.length > 100) state.hist.shift(); };
+function replaceAll(edits) { state.edits = edits; render(); save(); refresh(); }
+/* ค่าของจุดเดียวเปลี่ยน */
+function setValue(it, v) {
+  sync();
+  const k = keyOf(it), rest = state.edits.filter((e) => keyOf(e) !== k);
+  const next = v === it.old ? rest : rest.concat({ slide: it.slide, old: it.old, new: v, nth: it.nth, of: it.of, ...(it.count && { count: true }) });
+  if (JSON.stringify(next) !== JSON.stringify(state.edits)) {
+    if (burst && !burst.pushed) { pushHist(); burst.pushed = true; burst.snap = JSON.stringify(state.edits); }
+    state.edits = next;
+  }
+  it.cur = v;
+  if (it.count) it.el.setAttribute('data-count-to', v);
+  save(); refresh();
+}
+
+/* ---------- แผง ---------- */
+const svg = (d) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  pen: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+  ok: svg('<polyline points="20 6 9 17 4 12"/>'),
+  undo: svg('<polyline points="9 14 4 9 9 4"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/>'),
+  reset: svg('<polyline points="3 4 3 10 9 10"/><path d="M5 16a8 8 0 1 0 0-9l-2 3"/>'),
+  save: svg('<path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 20h16"/>'),
+  lock: svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+};
+const btn = (id, icon, label, cls = '') => `<button type="button" class="hud-btn ${cls}" id="${id}">${icon}<span>${label}</span></button>`;
+$('#btnEdit').innerHTML = I.pen + '<span>แก้ไข</span><span class="ed-badge" id="edBadge" hidden></span>';
+hud.insertAdjacentHTML('afterbegin', btn('edRestore', I.reset, 'คืนของเดิม', 'pend-only') + '<span class="hud-sep pend-only"></span>');
+hud.insertAdjacentHTML('beforeend', '<span class="hud-sep ed-only"></span><span class="ed-only ed-local">แก้เฉพาะเครื่องนี้</span><span class="ed-only ed-count" id="edCount" role="status"></span>'
+  + btn('edUndo', I.undo, 'ย้อน', 'ed-only') + btn('edReset', I.reset, 'คืนของเดิม', 'ed-only') + btn('edSave', I.save, 'บันทึกเป็นไฟล์', 'ed-only')
+  + btn('edDone', I.ok, 'เสร็จ', 'ed-only primary') + '<button type="button" class="hud-btn" id="edLost" hidden></button>');
+document.body.insertAdjacentHTML('beforeend', '<div class="ed-pop" id="edTip" role="tooltip" hidden></div><div class="ed-pop warn" id="edWarn" role="alertdialog" aria-label="คำเตือน" hidden></div><div class="ed-pop ed-toast" id="edToast" role="status" hidden></div>');
+$('#deckHudZone').insertAdjacentHTML('afterbegin', '<span class="ed-pill" id="edPill" role="status"></span>');
+const tip = $('#edTip'), warn = $('#edWarn'), toast = $('#edToast');
+let toastT = 0;
+function say(html, ms = 4200) {
+  toast.innerHTML = html; toast.hidden = false; clearTimeout(toastT);
+  if (ms) toastT = setTimeout(() => (toast.hidden = true), ms);
+  else { toast.insertAdjacentHTML('beforeend', '<button type="button" class="hud-btn" id="tClose">ปิด</button>'); $('#tClose').onclick = () => (toast.hidden = true); }
+}
+function refresh() {
+  const n = applied(), k = lost().length;
+  $('#edCount').textContent = n ? `แก้ ${n} จุด` : 'ยังไม่ได้แก้';
+  $('#edCount').classList.toggle('has', n > 0);
+  $('#edUndo').disabled = !state.hist.length;
+  $('#edReset').disabled = $('#edSave').disabled = !state.edits.length;
+  $('#edBadge').hidden = !n; $('#edBadge').textContent = n;
+  $('#btnEdit').setAttribute('aria-label', n ? `แก้ไขข้อความ มี ${n} จุดที่แก้ไว้${WHERE}` : 'แก้ไขข้อความบนสไลด์');
+  $('#edLost').hidden = !k; $('#edLost').textContent = `ใช้ไม่ได้ ${k} รายการ`;
+  H.classList.toggle('ed-pending', state.edits.length > 0);
+  $('#edPill').textContent = [n && `ฉบับแก้${WHERE} · ${n} จุด`, k && `ใช้กับเวอร์ชันนี้ไม่ได้ ${k} รายการ`].filter(Boolean).join(' · ');
+  editable.forEach((it) => it.field?.classList.toggle('changed', it.cur !== it.old));
+}
+
+/* ---------- กล่องเตือน ---------- */
+function place(box, el) {
+  box.hidden = false;
+  const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+  let y = r.bottom + 12;
+  if (y + b.height > innerHeight - 70) y = r.top - b.height - 12;
+  box.style.left = Math.max(10, Math.min(r.left, innerWidth - b.width - 10)) + 'px';
+  box.style.top = Math.max(10, y) + 'px';
+}
+const hideWarn = () => { warn.hidden = true; };
+function dialog(html, anchor) { toast.hidden = true; warn.innerHTML = html; place(warn, anchor); }
+
+/* ข้อความล้นจอ ล้นกล่อง หรือทับกัน: วัดสไลด์จริง เทียบกับสำเนาที่ใส่ข้อความเดิม */
+function problems(slide) {
+  const view = slide.getBoundingClientRect(), found = new Map();
+  const list = [...slide.querySelectorAll('ed-t')].map((f) => {
+    const c = getComputedStyle(f), r = document.createRange(); r.selectNodeContents(f);
+    return { f, rects: c.visibility === 'hidden' || f.closest('[aria-hidden="true"]') ? [] : [...r.getClientRects()].filter((q) => q.width > 1) };
+  });
+  const box = (e) => {
+    for (; e && e !== slide; e = e.parentElement) {
+      const c = getComputedStyle(e);
+      if (c.display !== 'inline' && (parseFloat(c.borderTopWidth) || c.overflow !== 'visible' || !/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor))) return e.getBoundingClientRect();
+    }
+  };
+  const over = (q, b) => Math.max(q.right - b.right, b.left - q.left, q.bottom - b.bottom, b.top - q.top);
+  const hits = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.4 * Math.min(a.height, b.height);
+  list.forEach(({ f, rects }, i) => {
+    const b = box(f.parentElement);
+    rects.forEach((q) => {
+      const off = over(q, view), out = b ? over(q, b) : 0;
+      if (off > 0.2) found.set(`ล้นขอบสไลด์:${i}`, Math.max(off, found.get(`ล้นขอบสไลด์:${i}`) || 0));
+      if (out > 0.2) found.set(`ล้นกล่อง:${i}`, Math.max(out, found.get(`ล้นกล่อง:${i}`) || 0));
+    });
+    for (let j = i + 1; j < list.length; j++) if (rects.some((a) => list[j].rects.some((c) => hits(a, c)))) found.set(`ทับข้อความข้างๆ:${i}:${j}`, 9);
+  });
+  return { found, list };
+}
+function layoutNotes(slide) {
+  const live = problems(slide), copy = slide.cloneNode(true);
+  copy.classList.add('ed-measure');
+  const orig = new Map(editable.filter((it) => it.field).map((it) => [it.field, it]));
+  const twins = copy.querySelectorAll('ed-t');
+  slide.querySelectorAll('ed-t').forEach((f, i) => { const it = orig.get(f); if (it) twins[i].textContent = textFor(it, it.old); });
+  slide.after(copy);
+  const win = copy.querySelector('#receiptWindow');
+  if (win) win.style.height = copy.querySelector('#receiptPaper').offsetHeight + 22 + 'px';
+  const base = problems(copy).found;
+  copy.remove();
+  const notes = new Map();
+  live.found.forEach((size, key) => {
+    if (size <= (base.get(key) || 0) + 0.2) return;
+    const [kind, i] = key.split(':');
+    if (!notes.has(kind)) notes.set(kind, `<b>${kind}</b> ที่ “${esc(norm(live.list[i].f.textContent).slice(0, 28))}”`);
+  });
+  return [...notes.values()];
+}
+/* สไลด์ 20 ยกข้อความเดิมของสไลด์ไหนไปบ้าง (คอลัมน์ "แก้เป็น") */
+const cites = [...document.querySelectorAll('.s20-table tbody tr')].flatMap((tr) => {
+  const s = tr.cells[3].querySelector('strong'), text = s.textContent.trim();
+  return (tr.cells[0].textContent.match(/\d+/g) || []).map((n) => ({ slide: +n, text, cell: s }));
+});
+function citeNotes(no) {
+  const on = items.filter((it) => it.slide === no && !it.count);
+  const join = (key) => squash(on.map((it) => (it.counter ? shown(it.counter, it.counter[key]) : it[key])).join(''));
+  const before = join('old'), now = join('cur'), times = (s, p) => s.split(p).length - 1;
+  return cites.filter((c) => c.slide === no && squash(c.cell.textContent) === squash(c.text) && times(now, squash(c.text)) < times(before, squash(c.text)))
+    .map((c) => `สไลด์ 20 ยังแสดงข้อความเดิม “<b>${esc(c.text)}</b>”`);
+}
+/* เลขที่เพิ่งเปลี่ยน ยังเหลือค่าเดิมที่อื่นบนสไลด์เดียวกันไหม */
+function twinNote(b) {
+  const now = nums(shown(b.it, b.it.cur)).split(' '), gone = nums(shown(b.it, b.start)).split(' ').filter((n) => n.length > 2 && !now.includes(n));
+  const n = gone.find((g) => items.some((it) => it !== b.it && it.slide === b.it.slide && !it.counter && nums(shown(it, it.cur)).split(' ').includes(g)));
+  return n ? `<br>เลข <b>${fmt(n)}</b> ยังอยู่ที่อื่นบนสไลด์นี้` : '';
+}
+let checkRaf = 0;
+/* เบราว์เซอร์เลื่อนกล่องที่ซ่อนส่วนเกินตามเคอร์เซอร์ ต้องเลื่อนกลับ ไม่งั้นมองไม่เห็นว่าล้น และ layout ค้างเพี้ยน */
+const unscroll = (el) => { for (; el && el !== document.body; el = el.parentElement) el.scrollLeft = el.scrollTop = 0; };
+function check() {
+  cancelAnimationFrame(checkRaf);
+  checkRaf = requestAnimationFrame(() => {
+    const b = burst || lastBurst;
+    if (!b || !on || !b.it.field) return;
+    const slide = slides[b.it.slide - 1];
+    window.edDeck.fitReceipt(slide);
+    unscroll(b.it.field);
+    const num = !b.numOK && nums(shown(b.it, b.start)) !== nums(shown(b.it, b.it.cur));
+    const cite = citeNotes(b.it.slide), lay = layoutNotes(slide);
+    if (!num && !cite.length && !lay.length) { hideWarn(); return; }
+    const parts = [];
+    if (num) parts.push('<b>ตัวเลขเปลี่ยน</b> ข้อความนี้อาจไม่ตรงแหล่งอ้างอิงในสไลด์ 20' + twinNote(b) + '<div class="row"><button type="button" class="hud-btn primary" id="wBack">คืนเลขเดิม</button><button type="button" class="hud-btn" id="wKeep">ใช้เลขใหม่</button></div>');
+    if (cite.length) parts.push(cite.join('<br>') + '<div class="row"><button type="button" class="hud-btn" id="wS20">ไปสไลด์ 20</button></div>');
+    if (lay.length) parts.push(lay.join('<br>') + '<br>กด “ย้อน” หรือพิมพ์ให้สั้นลง');
+    if (!num) parts.push('<div class="row"><button type="button" class="hud-btn" id="wClose">รับทราบ</button></div>');
+    dialog(parts.join('<hr>'), b.it.field);
+    const bind = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
+    bind('#wBack', () => {
+      if (burst?.it !== b.it) { burst = { it: b.it, start: b.it.cur }; }
+      write(b.it, b.start); setValue(b.it, b.start); endBurst(); document.activeElement.blur(); hideWarn(); check();
+    });
+    bind('#wKeep', () => { b.numOK = true; check(); });
+    bind('#wClose', () => { hideWarn(); lastBurst = null; });
+    bind('#wS20', () => { document.activeElement.blur(); hideWarn(); window.edDeck.goTo(19); });
+  });
+}
+warn.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });   // ไม่ดึง focus ออกจากช่อง
+
+/* ---------- พิมพ์ ---------- */
+let lastBurst = null;
+const itemOf = (node) => { const f = node?.closest?.('ed-t'); return f && editable.find((it) => it.field === f); };
+function endBurst() {
+  const b = burst;
+  if (!b) return;
+  burst = null;
+  if (!b.it.field) return;
+  unscroll(b.it.field);
+  if (!read(b.it)) { write(b.it, b.start); burst = b; setValue(b.it, b.start); burst = null; say('เว้นว่างไม่ได้ ใช้ข้อความก่อนแก้ต่อ'); }
+  else if (b.bad) { write(b.it, b.start); say(NUMONLY); }
+  else if (b.it.field.textContent !== textFor(b.it, b.it.cur)) write(b.it, b.it.cur);
+  if (b.pushed && JSON.stringify(state.edits) === b.snap) { state.hist.pop(); save(); }
+  refresh(); render();
+}
+const NUMONLY = 'ช่องนี้ใส่ได้เฉพาะตัวเลข 0-9 กับจุลภาค (,) จึงใช้เลขก่อนแก้ต่อ';
+document.addEventListener('focusin', (e) => {
+  if (!on) return;
+  const it = itemOf(e.target);
+  if (it && burst?.it !== it) { endBurst(); burst = lastBurst = { it, start: it.cur }; hideWarn(); toast.hidden = true; }
+});
+document.addEventListener('focusout', (e) => { if (on && itemOf(e.target) && burst) { endBurst(); check(); } });
+document.addEventListener('input', (e) => {
+  const it = on && itemOf(e.target);
+  if (!it) return;
+  if (burst?.it !== it) burst = lastBurst = { it, start: it.cur };
+  let v = read(it);
+  if (it.count && v) {
+    burst.bad = !/^\d[\d,]*$/.test(v);
+    if (burst.bad) say(NUMONLY); else v = String(Number(v.replace(/,/g, '')));
+    if (burst.bad) v = '';   // ยังไม่ใช่ตัวเลข: เก็บค่าก่อนพิมพ์ไว้ ห้ามตัดอักขระทิ้งแล้วเก็บเลขที่เหลือ
+  }
+  setValue(it, v || burst.start);   // ว่างชั่วคราว: เก็บค่าก่อนพิมพ์ไว้
+  check();
+});
+document.addEventListener('beforeinput', (e) => { if (on && /^(format|insertParagraph|insertLineBreak)/.test(e.inputType)) e.preventDefault(); }, true);
+const insert = (t) => document.execCommand('insertText', false, t.replace(/\s*[\r\n]+\s*/g, ' '));
+['paste', 'drop'].forEach((type) => document.addEventListener(type, (e) => {
+  if (!on) return;
+  e.preventDefault();
+  const t = e.target.nodeType === 1 ? e.target : e.target.parentElement, f = t.closest('ed-t');
+  if (!f) return;
+  if (type === 'drop') { const r = document.caretRangeFromPoint?.(e.clientX, e.clientY); f.focus(); if (r && f.contains(r.startContainer)) { getSelection().removeAllRanges(); getSelection().addRange(r); } }
+  insert((e.clipboardData || e.dataTransfer).getData('text/plain'));
+}, true));
+['dragstart', 'dragover'].forEach((type) => document.addEventListener(type, (e) => { if (on) e.preventDefault(); }, true));
+document.addEventListener('click', (e) => { if (on && e.target.closest('.slide')) { e.preventDefault(); e.stopPropagation(); } }, true);
+['focusin', 'mouseover'].forEach((ev) => document.addEventListener(ev, (e) => {
+  if (!on) return;
+  const l = e.target.closest?.('[data-lock]');
+  if (l) { tip.innerHTML = I.lock + esc(l.dataset.lock); place(tip, l); } else tip.hidden = true;
+}));
+
+/* คีย์บอร์ด: ดักก่อนคีย์ลัดของเด็ค */
+addEventListener('keydown', (e) => {
+  const t = e.target, ours = t.closest?.('#edWarn,#edToast,#btnEdit,#edRestore,#edLost,#edUndo,#edReset,#edSave,#edDone') || (on && t.closest?.('#deckHud'));
+  if (ours && (e.key === ' ' || e.key === 'Enter' || t.tagName === 'TEXTAREA' && e.key !== 'Escape')) { e.stopPropagation(); return; }
+  if (!on) { if (e.key === 'Escape') hideWarn(); return; }
+  const f = t.closest?.('ed-t'), it = f && itemOf(f);
+  if (it) {
+    e.stopPropagation();
+    if (e.isComposing) return;
+    if (e.key === 'Enter') { e.preventDefault(); f.blur(); }
+    else if (e.key === 'Escape') { e.preventDefault(); const v = burst?.start ?? it.cur; write(it, v); setValue(it, v); f.blur(); hideWarn(); lastBurst = null; }
+    else if (e.key === ' ' && f.closest('button')) { e.preventDefault(); insert(' '); }   // ไม่ให้ Space กดปุ่ม
+  } else if (e.key === 'Escape') {
+    e.stopPropagation();
+    if (!warn.hidden) hideWarn();
+    else if ($('#chapterDrawer').classList.contains('is-open')) $('#btnDrawer').click();
+    else exit();
+  } else if ([' ', 's', 'S'].includes(e.key)) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+
+/* ---------- เข้า/ออกโหมดแก้ ---------- */
+function fit() { H.style.setProperty('--ed-k', ((innerHeight - 80) / innerHeight).toFixed(4)); }
+addEventListener('resize', fit);
+let flashT = 0;
+function enter() {
+  on = true; hideWarn(); fit();
+  H.classList.add('ed-on', 'ed-flash'); clearTimeout(flashT); flashT = setTimeout(() => H.classList.remove('ed-flash'), 2200);
+  editable.forEach((it) => {
+    const f = it.field = document.createElement('ed-t');
+    f.setAttribute('contenteditable', 'true'); f.setAttribute('role', 'textbox'); f.setAttribute('aria-label', 'แก้ข้อความ'); f.tabIndex = 0; f.spellcheck = false;
+    if (it.count) { it.el.textContent = ''; it.el.append(f); f.textContent = fmt(it.cur); }
+    else { it.node.replaceWith(f); f.append(it.node); }
+  });
+  document.querySelectorAll('[data-lock]').forEach((l) => { l.tabIndex = 0; l.setAttribute('aria-label', 'แก้ไม่ได้: ' + l.dataset.lock); });
+  window.edDeck.freeze();
+  refresh();
+  say('<b>แก้เฉพาะในเครื่องนี้ คนอื่นไม่เห็น</b><br>คลิกข้อความบนสไลด์แล้วพิมพ์ได้เลย กด Enter เมื่อพิมพ์จบ');
+  $('#edDone').focus({ preventScroll: true });
+}
+function exit(ev) {
+  if (document.activeElement.closest('ed-t')) document.activeElement.blur();
+  endBurst(); lastBurst = null; cancelAnimationFrame(checkRaf);
+  on = false; H.classList.remove('ed-on', 'ed-flash'); tip.hidden = true; hideWarn(); toast.hidden = true;
+  editable.forEach((it) => {
+    if (it.count) it.el.textContent = textFor(it, it.cur);
+    else { it.field.replaceWith(it.node); it.node.data = textFor(it, it.cur); }
+    it.field = null;
+  });
+  document.querySelectorAll('[data-lock]').forEach((l) => { l.removeAttribute('tabindex'); l.removeAttribute('aria-label'); });
+  window.edDeck.thaw();
+  refresh();
+  const unsaved = H.dataset.editCopy && JSON.stringify(state.edits) !== $('#editBaked').textContent.replace(/\\u003c/g, '<');
+  if (unsaved) say('ที่แก้เพิ่มยังไม่ได้ลงไฟล์นี้<br>กด “บันทึกเป็นไฟล์” อีกครั้งก่อนส่งให้คนอื่น', 7000);
+  else if (applied()) say(saveWarn || `ที่แก้ไว้อยู่<b>${WHERE}</b>เท่านั้น คนอื่นที่เปิดลิงก์ยังเห็นของเดิม`);
+  ev?.detail > 0 ? document.activeElement.blur() : $('#btnEdit').focus({ preventScroll: true });
+}
+window.edSlide = () => { if (!on) return; endBurst(); lastBurst = null; cancelAnimationFrame(checkRaf); hideWarn(); tip.hidden = true; toast.hidden = true; window.edDeck.settle(); };
+
+/* ---------- ย้อน คืน บันทึก ---------- */
+function undo() {
+  sync();
+  const now = JSON.stringify(state.edits);
+  let prev;
+  do { prev = state.hist.pop(); } while (prev && JSON.stringify(prev) === now);
+  if (!prev) return;
+  hideWarn(); lastBurst = null;
+  const was = new Map(state.edits.map((e) => [keyOf(e), e.new])), will = new Map(prev.map((e) => [keyOf(e), e.new]));
+  const moved = [...byKey.keys()].find((k) => was.get(k) !== will.get(k));
+  if (on && moved && byKey.get(moved).slide - 1 !== window.edDeck.index()) window.edDeck.goTo(byKey.get(moved).slide - 1);
+  replaceAll(prev);
+  say('ย้อนแล้ว 1 ครั้ง');
+}
+function askReset(ev) {
+  const n = applied(), k = lost().length;
+  const all = `${n} จุด` + (k ? ` และรายการที่ใช้ไม่ได้ ${k} รายการ` : '');
+  dialog(`คืนข้อความเดิม <b>${all}</b> ทุกสไลด์ ${WHERE}?<div class="row"><button type="button" class="hud-btn primary" id="cNo">ไม่คืน</button><button type="button" class="hud-btn" id="cYes">คืนทั้งหมด</button></div>`, ev.currentTarget);
+  $('#cNo').focus();
+  $('#cNo').onclick = hideWarn;
+  $('#cYes').onclick = () => {
+    hideWarn(); lastBurst = null; sync(); pushHist(); replaceAll([]);
+    say('คืนข้อความเดิมแล้ว <button type="button" class="hud-btn primary" id="tUndo">เอาที่แก้กลับมา</button>', 9000);
+    $('#tUndo').onclick = undo;
+  };
+}
+function showLost(ev) {
+  dialog('<b>ข้อความที่พิมพ์ไว้แต่ใช้กับเวอร์ชันนี้ไม่ได้</b><br>คัดลอกไปวางใหม่บนสไลด์ได้<textarea readonly rows="8"></textarea><div class="row"><button type="button" class="hud-btn" id="cNo">ปิด</button></div>', ev.currentTarget);
+  warn.querySelector('textarea').value = lost().map((e) => `สไลด์ ${e.slide}\nเดิม: ${e.old}\nที่พิมพ์: ${e.new}`).join('\n\n');
+  $('#cNo').onclick = hideWarn; $('#cNo').focus();
+}
+const FILE = 'pharmacy-tax-edited.html';
+function download() {
+  const doc = pristine.cloneNode(true);
+  doc.dataset.editCopy = '-' + Date.now();
+  doc.querySelector('#editBaked')?.remove();
+  const baked = document.createElement('script');
+  baked.type = 'application/json'; baked.id = 'editBaked';
+  baked.textContent = JSON.stringify(state.edits).replace(/</g, '\\u003c');
+  doc.querySelector('#editScript').before(baked);
+  doc.querySelector('body').append($('#deckMain').cloneNode(true));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + doc.outerHTML], { type: 'text/html' }));
+  a.download = FILE;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  say(`บันทึกไฟล์ <b>${FILE}</b> ในโฟลเดอร์ดาวน์โหลดแล้ว<br>อยากให้คนอื่นเห็นที่แก้ ส่งไฟล์นี้ให้เขา ลิงก์เว็บยังเป็นข้อความเดิม`, 12000);
+}
+$('#btnEdit').addEventListener('click', enter);
+$('#edDone').addEventListener('click', exit);
+$('#edUndo').addEventListener('click', undo);
+$('#edReset').addEventListener('click', askReset);
+$('#edRestore').addEventListener('click', askReset);
+$('#edLost').addEventListener('click', showLost);
+$('#edSave').addEventListener('click', download);
+addEventListener('storage', (e) => {
+  if (e.key !== KEY) return;
+  if (e.newValue === null) { lastRaw = null; state = { edits: [], hist: [] }; render(); }
+  else if (!sync()) return;
+  refresh(); say('อีกแท็บแก้เด็คนี้ หน้านี้อัปเดตตามแล้ว');
+});
+addEventListener('beforeunload', (e) => { if (saveWarn === NOSAVE && state.edits.length) { e.preventDefault(); e.returnValue = ''; } });
+
+/* เปิดหน้า: ของที่เก็บในเครื่องมาก่อน ถ้าไม่มีใช้ของที่ฝังมากับไฟล์ */
+if (!sync()) {
+  try { const b = JSON.parse($('#editBaked')?.textContent || '[]'); if (validList(b)) state.edits = b; } catch (_) {}
+  render();
+}
+refresh();
+if (saveWarn) say(saveWarn, 0);
+else if (lost().length) { say(`มีข้อความที่แก้ไว้ ${lost().length} รายการ ใช้กับเวอร์ชันนี้ไม่ได้ <button type="button" class="hud-btn primary" id="tLost">ดูข้อความ</button>`, 0); $('#tLost').onclick = showLost; }
+})();
+  </script>
+  <script id="deckMain">
     (function () {
+      const editing = () => document.documentElement.classList.contains('ed-on');
       const slides = Array.from(document.querySelectorAll('.slide'));
       const progressRingBtn = document.getElementById('progressRingBtn');
       const progressRingArc = document.getElementById('progressRingArc');
@@ -6068,6 +6561,7 @@
       }
 
       function runCountUp(slideEl) {
+        if (editing()) return;
         const nodes = slideEl.querySelectorAll('[data-count-to]');
         nodes.forEach((el, idx) => {
           const target = Number(el.getAttribute('data-count-to')) || 0;
@@ -6080,6 +6574,7 @@
           el.textContent = '0';
           let startTs = null;
           function tick(ts) {
+            if (editing()) return;
             if (startTs === null) startTs = ts + delay;
             const elapsed = ts - startTs;
             if (elapsed < 0) {
@@ -6272,6 +6767,7 @@
         remainingMs = dur;
         if (isPlaying) scheduleNext(dur);
         else { clearTimer(); setBar(0, 0); }
+        if (editing()) window.edSlide();
       }
 
       function togglePlay() {
@@ -6797,7 +7293,7 @@
       }
 
       function shouldAnimateFx() {
-        return fxUserEnabled && !document.hidden && !fxDrawerOpen;
+        return fxUserEnabled && !document.hidden && !fxDrawerOpen && !editing();
       }
 
       function renderSnowmanFrame(frameIdx) {
@@ -6851,8 +7347,8 @@
       }
 
       function syncFxState() {
-        const showSnow = fxUserEnabled && !fxDrawerOpen;
-        const showMan = fxUserEnabled && !fxDrawerOpen && fxMode !== 'off';
+        const showSnow = fxUserEnabled && !fxDrawerOpen && !editing();
+        const showMan = fxUserEnabled && !fxDrawerOpen && fxMode !== 'off' && !editing();
         if (btnFxToggle) {
           btnFxToggle.setAttribute('aria-pressed', String(fxUserEnabled));
           if (fxToggleLabel) fxToggleLabel.textContent = fxUserEnabled ? 'หิมะ' : 'ปิดหิมะ';
@@ -6912,7 +7408,7 @@
         stopReceiptFeed();
         const fullH = paper.offsetHeight + 22;
 
-        if (prefersReduced()) {
+        if (prefersReduced() || editing()) {
           win.style.height = fullH + 'px';
           sway.style.transform = 'rotate(0deg)';
           stamp.style.opacity = '0.94';
@@ -7248,7 +7744,7 @@
       }
 
       function tickS05TaxSlip(ts) {
-        if (!s05SlideEl || !s05SlideEl.classList.contains('is-active') || s05Hovered || document.hidden || prefersReduced()) {
+        if (!s05SlideEl || !s05SlideEl.classList.contains('is-active') || s05Hovered || document.hidden || prefersReduced() || editing()) {
           if (s05RafId !== null) {
             cancelAnimationFrame(s05RafId);
             s05RafId = null;
@@ -7385,7 +7881,7 @@
 
       function runS08Glass() {
         stopS08Glass();
-        if (!s08SlideEl || !s08SlideEl.classList.contains('is-active') || s08Hovered || document.hidden || prefersReduced()) return;
+        if (!s08SlideEl || !s08SlideEl.classList.contains('is-active') || s08Hovered || document.hidden || prefersReduced() || editing()) return;
         s08Timer = setInterval(() => s08Apply((s08Index + 1) % S08_STEPS.length), S08_HOLD);
       }
 
@@ -7462,6 +7958,7 @@
       }
 
       function tickS12PingPong(ts) {
+        if (editing()) { s12RafId = null; return; }
         if (!s12SlideEl || !s12SlideEl.classList.contains('is-active')) {
           stopS12PingPong();
           return;
@@ -7555,6 +8052,34 @@
           if (!Number.isNaN(target)) goTo(target);
         });
       });
+
+      // ทางเข้าของโหมดแก้: ไม่ฆ่าแอนิเมชันที่จบเองได้ (เนื้อหาจะค้างหาย) พักเฉพาะของที่วนไม่จบ
+      let wasPlaying = false;
+      const paused = [];
+      window.edDeck = {
+        goTo,
+        index: () => index,
+        fitReceipt(slideEl) { if (slideEl.querySelector('#receiptWindow')) playReceiptFeed(); },
+        settle() {
+          const s = slides[index];
+          this.fitReceipt(s);
+          if (s.getAttribute('data-slide') === '4') startS05TaxSlip();
+          if (s.getAttribute('data-slide') === '7') stopS08Glass();   // ตัวจับเวลาที่เดินอยู่ก่อนเข้าโหมดแก้ต้องหยุดเอง
+          const loops = window.gsap ? window.gsap.globalTimeline.getChildren(false, true, true).filter((t) => t.repeat() === -1) : [];
+          loops.concat(document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations === Infinity))
+            .forEach((a) => { a.pause(); paused.push(a); });
+        },
+        freeze() { wasPlaying = isPlaying; if (isPlaying) togglePlay(); syncFxState(); this.settle(); },
+        thaw() {
+          paused.splice(0).forEach((a) => (a.resume ? a.resume() : a.play()));
+          const n = slides[index].getAttribute('data-slide');
+          if (n === '4') startS05TaxSlip();
+          if (n === '7') startS08Glass();
+          if (n === '11') startS12PingPong();
+          syncFxState();
+          if (wasPlaying && !isPlaying) togglePlay();
+        }
+      };
 
       syncPlayUI();
       goTo(0);
